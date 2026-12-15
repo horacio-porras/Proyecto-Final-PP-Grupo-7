@@ -4,14 +4,27 @@ Proyecto final de **Paradigmas de Programación** · Grupo 7
 
 AutoEDA es una app web (Python + Streamlit) que recibe uno o varios archivos **CSV o Excel** y, sin
 ningún paso manual, genera un análisis exploratorio completo: estadísticas, correlaciones, valores
-atípicos, agrupamientos, gráficos interactivos y **hallazgos redactados en lenguaje natural**, como:
+atípicos, agrupamientos, gráficos interactivos y **hallazgos redactados en lenguaje natural**. Por ejemplo,
+con los datasets de envíos y de clientes:
 
 > *"'region' explica el 70% de la variación de 'costo_colones' (ANOVA F=461.2, p<0.001)."*
 > *"Se detectaron 3 grupos con K-means (silhouette=0.65)."*
 
+**App en línea:** https://proyecto-final-pp-grupo-7-ek3gjf9mfbe889nm8yxym4.streamlit.app/
+
+No hace falta instalar nada para probarla: basta con abrir el enlace y subir un archivo, por ejemplo
+uno de [`data/`](data/). Si nadie la ha usado en un tiempo, la primera carga tarda un poco mientras
+se reactiva.
+
+### Integrantes
+- Horacio Porras Marín
+- Valeria Vega Madrigal
+- Manuel Mora Monge
+- Adrián Morales Robles
+
 ---
 
-## Instalación y ejecución
+## Instalación y ejecución local
 
 Requisitos: **Python 3.10 o superior**. Los comandos se ejecutan desde la carpeta del proyecto. La primera vez se crea un entorno virtual (`.venv`) y se
 instalan las dependencias; después solo hace falta activarlo y ejecutar la app.
@@ -124,8 +137,14 @@ La app se abre sola en el navegador en **http://localhost:8501**. Para detenerla
 | **Descargar reporte HTML** | Descarga un archivo con todos los hallazgos y gráficos interactivos. Se abre en cualquier navegador y se puede imprimir a PDF. |
 
 #### Indicadores (tarjetas superiores)
-**Filas** y **Columnas** después de la limpieza, cuántas variables son **Numéricas**, el porcentaje
-promedio de **Valores faltantes** y cuántos **Grupos detectados** encontró K-means.
+| Indicador | Qué significa |
+|---|---|
+| **Filas** | Registros después de la limpieza. |
+| **Columnas** | Variables en total, y cuántas no son numéricas. |
+| **Numéricas** | Variables con números, que son las que usan la estadística y los modelos. |
+| **Faltantes** | Porcentaje promedio de valores vacíos por columna. |
+| **Filas atípicas** | Filas que Isolation Forest marca como anómalas, y su porcentaje del total. |
+| **Grupos** | Número de grupos que encontró K-means, con su silhouette. |
 
 #### Pestañas
 | Pestaña | Qué muestra | Cómo leerla |
@@ -201,5 +220,16 @@ data/                   Datasets de ejemplo y su generador
 
 Flujo: `loader → profiling → (stats | outliers | clustering) → insights → app / report`.
 
+## Despliegue
+La app está publicada en **Streamlit Community Cloud** desde la rama `main` de este repositorio,
+con Python 3.11. Las dependencias se instalan desde `requirements.txt` y el tema desde
+`.streamlit/config.toml`.
+
+- Cada cambio que llega a `main` vuelve a desplegar la app automáticamente.
+- Si el cambio toca archivos dentro de `autoeda/`, conviene reiniciar la app desde
+  **Manage app → Reboot app**, porque el servidor puede seguir usando la versión anterior de esos
+  módulos.
+- La app se suspende tras un tiempo sin visitas y se reactiva sola al abrir el enlace.
+
 ## Tecnologías
-Python · Streamlit · Pandas · Scikit-learn · SciPy · Plotly · openpyxl
+Python · Streamlit · Pandas · Scikit-learn · SciPy · Plotly · openpyxl · xlrd
