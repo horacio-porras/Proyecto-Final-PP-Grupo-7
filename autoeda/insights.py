@@ -19,7 +19,7 @@ def _fuerza(r):
 
 
 def _p(p):
-    return "<0.001" if p < 0.001 else f"{p:.3f}"
+    return "p<0.001" if p < 0.001 else f"p={p:.3f}"
 
 
 def generar(df, tipos, notas, st, out, cl):
@@ -46,7 +46,7 @@ def generar(df, tipos, notas, st, out, cl):
     for r in [r for r in st["anova"] if r["p"] < 0.05 and r["eta2"] >= 0.06][:5]:
         h.append(("Diferencias entre grupos",
                   f"'{r['categoria']}' explica el {r['eta2']:.0%} de la variación de '{r['numerica']}' "
-                  f"(ANOVA F={r['F']:.1f}, p={_p(r['p'])}).",
+                  f"(ANOVA F={r['F']:.1f}, {_p(r['p'])}).",
                   45 + 50 * min(r["eta2"] * 2, 1)))
 
     # Categórica <-> categórica (chi-cuadrado)
@@ -54,7 +54,7 @@ def generar(df, tipos, notas, st, out, cl):
         grado = "fuerte" if r["cramer_v"] >= 0.5 else "moderada" if r["cramer_v"] >= 0.3 else "débil"
         h.append(("Dependencia entre categorías",
                   f"'{r['a']}' y '{r['b']}' no son independientes: asociación {grado} "
-                  f"(V de Cramér={r['cramer_v']:.2f}, χ²={r['chi2']:.1f}, p={_p(r['p'])}).",
+                  f"(V de Cramér={r['cramer_v']:.2f}, χ²={r['chi2']:.1f}, {_p(r['p'])}).",
                   40 + 55 * r["cramer_v"]))
 
     # Tendencias temporales
